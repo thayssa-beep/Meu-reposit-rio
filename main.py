@@ -68,7 +68,7 @@ def listar_tarefas():
             else:
                 status = "[ ]"
             print(f"{index}. {status} {itens['titulo']} (Prioridade: {itens['prioridade']})")
-
+    pass
 """
     Exibe todas as tarefas cadastradas na lista `tarefas`.
 
@@ -93,6 +93,15 @@ pass
 # =====================================================================
 
 def concluir_tarefa(indice):
+    if indice < 1 or indice > len(tarefas):
+            print("Numero de tarefa invalido.")
+            return
+    else:
+        for index, itens in enumerate(tarefas, start=1):
+            if indice == index:
+                itens['concluida'] = True
+                print(f"Tarefa {index} concluída")
+            
     """
     Marca como concluída a tarefa na posição `indice` (começando em 1).
 
@@ -102,18 +111,32 @@ def concluir_tarefa(indice):
           pare a função (return).
         - Caso contrário, altere a chave "concluida" da tarefa para True
           e exiba uma mensagem confirmando a conclusão.
-
+    """
+    """
     Lembre-se: o índice exibido para o usuário começa em 1, mas listas em
     Python começam em 0. Você vai precisar ajustar isso (indice - 1).
     """
+    
+    """
+    apaguei pq ja fiz em cima, no: "def concluir_tarefa(indice):"
     # TODO (Aula 2): valide o índice recebido
     # TODO (Aula 2): marque a tarefa como concluída
     # TODO (Aula 2): exiba uma mensagem de confirmação
+    """
     # TODO (Aula 3): depois de implementar salvar_tarefas(), chame-a aqui
     pass
 
 
 def remover_tarefa(indice):
+    if indice < 1 or indice > len(tarefas):
+            print("Numero de tarefa invalido.")
+            return
+    else:
+        for index, itens in enumerate(tarefas, start=1):
+            if indice == index:
+                tarefas.pop(index-1)
+                print(f"Tarefa {index} apagada")
+            
     """
     Remove da lista a tarefa na posição `indice` (começando em 1).
 
